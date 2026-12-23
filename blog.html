@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Asad Perfume House</title>
+<meta name="description" content="Ordering and shopping guides from Asad Perfume House, Lahore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--char:#1A1A1A;--ala:#FAF9F6;--gold:#C5A059;--line:#e6e2d8;--muted:#6f6a60}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ala);color:var(--char);font:400 15px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+.announce{background:var(--char);color:var(--ala);text-align:center;font-size:.78rem;letter-spacing:.04em;padding:9px 12px}
+.announce b{color:var(--gold);font-weight:500}
+
+header{position:sticky;top:0;z-index:30;background:rgba(250,249,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.logo span{color:var(--gold)}
+nav{display:none;gap:30px;font-size:.88rem}
+nav a{position:relative;padding:4px 0;cursor:pointer}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s}
+nav a:hover::after,nav a.on::after{width:100%}
+.icons{display:flex;gap:6px;align-items:center}
+.ibtn{position:relative;background:none;border:0;width:42px;height:42px;display:grid;place-items:center;color:var(--char)}
+.ibtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5}
+.ibtn:hover{color:var(--gold)}
+.badge{position:absolute;top:3px;right:1px;background:var(--gold);color:var(--char);font-size:.66rem;font-weight:600;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.search{display:none;border-top:1px solid var(--line);padding:12px 0}
+.search.open{display:block}
+.search input{width:100%;border:0;border-bottom:1px solid var(--char);background:transparent;padding:8px 2px;font:inherit;font-size:1rem}
+.search input:focus{outline:none;border-color:var(--gold)}
+.mnav{display:flex;gap:20px;overflow-x:auto;padding:0 20px 12px;font-size:.85rem;white-space:nowrap}
+.mnav a{cursor:pointer;padding-bottom:2px}
+.mnav a.on{border-bottom:1px solid var(--gold)}
+
+.hero{background:var(--char);color:var(--ala);position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:24px;padding-top:72px;padding-bottom:72px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);max-width:13ch}
+.hero p{max-width:46ch;color:#cfcac0;margin:20px 0 32px}
+.cta{display:inline-block;background:var(--gold);color:var(--char);border:1px solid var(--gold);padding:15px 34px;font-weight:600;font-size:.82rem;letter-spacing:.08em;transition:background .3s,color .3s}
+.cta:hover{background:transparent;color:var(--gold)}
+.hero svg{width:min(240px,60%);justify-self:center;filter:drop-shadow(0 20px 40px rgba(197,160,89,.25))}
+
+section{padding:72px 0}
+.head{text-align:center;margin-bottom:32px}
+.head h2{font-size:clamp(2rem,5vw,3rem)}
+.head p{color:var(--muted);margin:8px 0 0}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.tab{background:none;border:1px solid var(--line);padding:9px 22px;font-size:.84rem;transition:all .25s}
+.tab:hover{border-color:var(--gold)}
+.tab[aria-pressed="true"]{background:var(--char);color:var(--ala);border-color:var(--char)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(26,26,26,.09)}
+.art{background:linear-gradient(180deg,#f1eee6,#e8e3d6);display:grid;place-items:center;padding:22px 0 14px;position:relative}
+.tag{position:absolute;top:10px;left:10px;background:var(--char);color:var(--gold);font-size:.66rem;letter-spacing:.06em;padding:3px 9px}
+.info{padding:16px;display:flex;flex-direction:column;flex:1}
+.brand{font-size:.72rem;letter-spacing:.1em;color:var(--gold);font-weight:600}
+.info h3{font-size:1.35rem;margin:3px 0 2px}
+.size{color:var(--muted);font-size:.8rem}
+.notes{font-size:.8rem;margin:10px 0 14px;flex:1;color:#4a463f}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.price{font-weight:600}
+.add{background:var(--char);color:var(--ala);border:1px solid var(--char);padding:9px 14px;font-size:.78rem;transition:all .25s}
+.add:hover{background:var(--gold);border-color:var(--gold);color:var(--char)}
+.slider{position:relative;justify-self:center;width:min(290px,84%);background:linear-gradient(180deg,#f3f0e8,#e4ddca);color:var(--char);padding:22px 16px 54px;text-align:center;box-shadow:0 24px 50px rgba(197,160,89,.28)}
+.slide{display:none}
+.slide.on{display:block;animation:sfade .7s}
+@keyframes sfade{from{opacity:0}to{opacity:1}}
+.slide img{height:230px;width:auto;max-width:100%;mix-blend-mode:multiply}
+.cap{display:grid;gap:2px;margin-top:10px}
+.cap b{font:500 1.6rem/1.1 "Cormorant Garamond",Georgia,serif}
+.cap span{font-size:.82rem;color:var(--muted)}
+.cap a{justify-self:center;margin-top:8px;border-bottom:1px solid var(--gold);font-size:.82rem;padding-bottom:1px}
+.dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px}
+.dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--char);background:transparent;padding:0}
+.dots button[aria-current="true"]{background:var(--gold);border-color:var(--gold)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:-14px 0 26px}
+.ctl select,.opt{border:1px solid var(--line);background:#fff;padding:9px 12px;font:inherit;font-size:.82rem;color:var(--char);max-width:100%}
+.opt{width:100%;margin:8px 0 12px}
+#count{font-size:.8rem;color:var(--muted)}
+.art img{width:46%;max-width:110px;height:auto;mix-blend-mode:multiply}
+a.add{display:inline-block}
+.notes{margin:8px 0 12px}
+.line .opt-l{color:var(--muted);font-size:.8rem}
+.desc{font-size:.8rem;color:var(--muted);margin:6px 0 8px;flex:1}
+.none{text-align:center;color:var(--muted);grid-column:1/-1;padding:40px 0}
+
+.trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0}
+.trust .wrap{display:grid;gap:28px;text-align:center}
+.trust svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4;margin-bottom:8px}
+.trust h3{font-size:1.35rem;margin-bottom:4px}
+.trust p{margin:0;color:var(--muted);font-size:.88rem}
+
+footer{background:var(--char);color:#cfcac0;padding:60px 0 28px;font-size:.88rem}
+footer .wrap{display:grid;gap:34px}
+footer h4{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--ala);font-weight:500;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+footer a:hover{color:var(--gold)}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.social a{display:inline-flex;align-items:center;gap:8px;border:1px solid #4a4a4a;padding:9px 16px;font-size:.82rem;color:var(--ala);transition:all .25s}
+.social a:hover{background:var(--gold);border-color:var(--gold);color:var(--char)}
+.social svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.social a:first-child svg{fill:currentColor;stroke:none}
+.nl{display:flex;margin-top:10px}
+.nl input{flex:1;min-width:0;background:transparent;border:1px solid #4a4a4a;border-right:0;color:var(--ala);padding:12px;font:inherit}
+.nl button{background:var(--gold);border:0;color:var(--char);padding:0 18px;font-weight:600}
+.copy{border-top:1px solid #333;margin-top:40px;padding-top:20px;font-size:.78rem;color:#8d887e}
+
+.shade{position:fixed;inset:0;background:rgba(26,26,26,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--ala);z-index:50;transform:translateX(102%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:1.6rem}
+.x{background:none;border:0;font-size:1.8rem;line-height:1}
+.lines{flex:1;overflow:auto;padding:6px 20px}
+.line{display:grid;grid-template-columns:1fr auto;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--muted)}
+.q{display:flex;align-items:center;gap:10px;margin-top:8px}
+.q button{width:26px;height:26px;border:1px solid var(--line);background:#fff}
+.q button:hover{border-color:var(--gold)}
+.rm{background:none;border:0;color:var(--muted);font-size:.75rem;text-decoration:underline;align-self:start}
+.empty{color:var(--muted);text-align:center;padding:50px 0}
+.dfoot{padding:20px;border-top:1px solid var(--line);background:#fff}
+.sub{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
+.ship{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+.dfoot .cta{width:100%;text-align:center;background:var(--char);color:var(--ala);border-color:var(--char)}
+.dfoot .cta:hover{background:var(--gold);color:var(--char);border-color:var(--gold)}
+.dfoot .cta:disabled{opacity:.4;cursor:not-allowed}
+
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.box{background:var(--ala);max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:30px}
+.box h3{font-size:1.9rem;margin-bottom:14px}
+.box table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:12px}
+.box td{padding:7px 0;border-bottom:1px solid var(--line)}
+.box td:last-child{text-align:right}
+.box input,.box textarea{width:100%;margin-bottom:10px;padding:11px;border:1px solid var(--line);background:#fff;font:inherit}
+.wa{display:block;text-align:center;background:#1A1A1A;color:var(--gold);padding:14px;font-weight:600;letter-spacing:.04em}
+.wa:hover{background:var(--gold);color:var(--char)}
+.note{font-size:.75rem;color:var(--muted);margin-top:10px}
+
+@media(min-width:760px){
+ .grid{grid-template-columns:repeat(3,1fr);gap:22px}
+ .trust .wrap{grid-template-columns:repeat(3,1fr)}
+ footer .wrap{grid-template-columns:1.4fr 1fr 1fr 1.4fr}
+ .hero .wrap{grid-template-columns:1.2fr .8fr}
+ .art img{max-width:130px}
+}
+@media(min-width:960px){nav{display:flex}.mnav{display:none}.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+nav{display:flex;gap:24px}
+.post{max-width:720px;margin:0 auto;padding:32px 0;border-bottom:1px solid var(--line)}
+.post h2{font-size:2rem}
+.post .lead{color:var(--muted);margin:8px 0 12px}
+.post summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="bar">
+<a href="index.html" class="logo">Asad <span>Perfume</span> House</a>
+<nav><a href="index.html#shop">Shop</a><a href="blog.html" class="on" aria-current="page">Blog</a></nav>
+</div></div></header>
+<main id="top"><section><div class="wrap">
+<div class="head"><h1 style="font-size:3rem">Blog</h1><p>Guides to shopping at Asad Perfume House.</p></div>
+<div id="posts"></div>
+</div></section></main>
+<footer>
+  <div class="wrap">
+    <div><h4>Asad Perfume House</h4><p>Authentic designer and niche fragrances, curated for people who care what they wear.</p></div>
+    <div><h4>Quick links</h4><ul><li><a href="index.html#shop">Shop All</a></li><li><a href="index.html#shop">Best Sellers</a></li><li><a href="index.html#shop">Niche</a></li><li><a href="blog.html">Blog</a></li><li><a href="#top">Back to top</a></li></ul></div>
+    <div><h4>Customer support</h4><ul><li>Lahore, Pakistan</li><li>+92 319 1739793</li><li>asadperfumehouse@hotmail.com</li><li>Available 24 hours, 7 days a week</li></ul><div class="social">
+        <a href="https://www.facebook.com/share/1CVARjHwyk/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg><span>Facebook</span></a>
+        <a href="https://www.instagram.com/k_asad02?exln=MTV4YmswaHJseGY5Mg==" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/></svg><span>Instagram</span></a>
+      </div></div>
+  </div>
+  <div class="wrap"><div class="copy">© 2026 Asad Perfume House. All brand names belong to their respective owners.</div></div>
+</footer>
+<script>
+// TO ADD A POST: copy one block below, paste it at the TOP of the list, and edit it.
+const POSTS=[
+{title:"How to place an order",
+ description:"From adding a bottle to your cart to sending the order on WhatsApp.",
+ body:["Pick a size and strength on the fragrance card, then select Add to Cart.",
+ "Open the cart, select Proceed to Checkout, and enter your name and delivery address.",
+ "Select Send Order on WhatsApp, then press send in WhatsApp to confirm."]},
+{title:"Delivery charges",
+ description:"When delivery is free and when the charge is confirmed later.",
+ body:["Delivery is free when your cart subtotal is Rs 8,000 or more.",
+ "For smaller orders, the delivery charge is calculated at confirmation."]},
+{title:"Finding a fragrance",
+ description:"Use search, filters and sorting to narrow down the collection.",
+ body:["Search by name or brand using the search icon.",
+ "Filter by collection or brand, and sort by name or price."]}
+];
+const box=document.getElementById("posts");
+POSTS.forEach(p=>{
+ const a=document.createElement("article");a.className="post";
+ const add=(el,tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;el.appendChild(n);return n};
+ add(a,"h2",p.title);add(a,"p",p.description,"lead");
+ const d=document.createElement("details");add(d,"summary","Read post");
+ p.body.forEach(t=>add(d,"p",t));a.appendChild(d);box.appendChild(a);
+});
+</script>
+</body>
+</html>
